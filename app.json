@@ -1,6 +1,11 @@
 {
   "expo": {
     "name": "bestiario",
-    "slug": "bestiario"
+    "slug": "bestiario",
+    "scheme": "bestiario",
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ]
   }
 }
