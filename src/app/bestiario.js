@@ -18,6 +18,8 @@ export default function Bestiario() {
   const [habitat, setHabitat] = useState("");
   const [perigo, setPerigo] = useState("");
   const [poder, setPoder] = useState("");
+  const [idEditando, setIdEditando] = useState(0);
+  const [erro, setErro] = useState("");
 
   async function carregar() {
     const resposta = await fetch(API);
@@ -26,21 +28,59 @@ export default function Bestiario() {
   }
 
   async function salvar() {
+    if (nome.trim() === "" || habitat.trim() === "" || perigo === "") {
+      setErro("Preencha nome, habitat e perigo.");
+      return;
+    }
+
+    const nivel = Number(perigo);
+    if (!Number.isInteger(nivel) || nivel < 1 || nivel > 5) {
+      setErro("O perigo precisa ser um número inteiro de 1 a 5.");
+      return;
+    }
+
+    setErro("");
+
     const criatura = {
       nome: nome,
       habitat: habitat,
-      perigo: Number(perigo),
+      perigo: nivel,
       poder: poder,
     };
 
-    await fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(criatura),
-    });
+    if (idEditando === 0) {
+      await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(criatura),
+      });
+    } else {
+      await fetch(API + "/" + idEditando, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(criatura),
+      });
+      setIdEditando(0);
+    }
 
     limparCampos();
     carregar();
+  }
+
+  async function excluir(id) {
+    await fetch(API + "/" + id, {
+      method: "DELETE",
+    });
+    carregar();
+  }
+
+  function editar(item) {
+    setIdEditando(item.id);
+    setNome(item.nome);
+    setHabitat(item.habitat);
+    setPerigo(String(item.perigo));
+    setPoder(item.poder ? item.poder : "");
+    setErro("");
   }
 
   function limparCampos() {
@@ -48,6 +88,12 @@ export default function Bestiario() {
     setHabitat("");
     setPerigo("");
     setPoder("");
+  }
+
+  function cancelar() {
+    setIdEditando(0);
+    limparCampos();
+    setErro("");
   }
 
   useEffect(() => {
@@ -84,7 +130,18 @@ export default function Bestiario() {
         placeholder="Poder (opcional)"
       />
 
-      <Button title="Cadastrar criatura" onPress={salvar} />
+      {erro !== "" ? <Text style={styles.erro}>{erro}</Text> : null}
+
+      <Button
+        title={idEditando === 0 ? "Cadastrar criatura" : "Salvar alteração"}
+        onPress={salvar}
+      />
+
+      {idEditando !== 0 ? (
+        <View style={styles.espaco}>
+          <Button title="Cancelar edição" color="#6B7280" onPress={cancelar} />
+        </View>
+      ) : null}
 
       <FlatList
         style={styles.lista}
@@ -96,6 +153,15 @@ export default function Bestiario() {
               <Text style={styles.nome}>{item.nome}</Text>
               <Text style={styles.detalhe}>Habitat: {item.habitat}</Text>
               <Text style={styles.detalhe}>Perigo: {item.perigo}</Text>
+            </View>
+
+            <View style={styles.botoes}>
+              <Button title="Editar" onPress={() => editar(item)} />
+              <Button
+                title="Excluir"
+                color="#DC2626"
+                onPress={() => excluir(item.id)}
+              />
             </View>
           </View>
         )}
@@ -126,6 +192,15 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
 
+  erro: {
+    color: "#DC2626",
+    marginBottom: 12,
+  },
+
+  espaco: {
+    marginTop: 8,
+  },
+
   lista: {
     flex: 1,
     marginTop: 16,
@@ -154,6 +229,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#374151",
     marginTop: 2,
+  },
+
+  botoes: {
+    gap: 8,
+    width: 90,
   },
 
   link: {
