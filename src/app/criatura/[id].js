@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Button } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Stack, useLocalSearchParams } from "expo-router";
+import { Stack, useLocalSearchParams, router } from "expo-router";
 
 const API = "https://6aee55c9a677fe0fc14fdd41.mockapi.io/livros/v1/criaturas";
 
 export default function Criatura() {
   const { id } = useLocalSearchParams();
-  const [criatura, setCriatura] = useState(null);
+  const [criatura, setCriatura] = useState({});
 
   async function carregar() {
     const resposta = await fetch(API + "/" + id);
@@ -17,20 +17,11 @@ export default function Criatura() {
 
   useEffect(() => {
     carregar();
-  }, [id]);
-
-  if (criatura === null) {
-    return (
-      <SafeAreaView style={styles.tela} edges={["bottom"]}>
-        <Stack.Screen options={{ title: "Criatura" }} />
-        <Text style={styles.detalhe}>Carregando...</Text>
-      </SafeAreaView>
-    );
-  }
+  }, []);
 
   return (
     <SafeAreaView style={styles.tela} edges={["bottom"]}>
-      <Stack.Screen options={{ title: criatura.nome }} />
+      <Stack.Screen options={{ title: "Criatura" }} />
 
       <View style={styles.cartao}>
         <Text style={styles.nome}>{criatura.nome}</Text>
@@ -41,6 +32,10 @@ export default function Criatura() {
           Poder: {criatura.poder ? criatura.poder : "não informado"}
         </Text>
       </View>
+
+      <View style={styles.espaco}>
+        <Button title="VOLTAR" color="#E0B65A" onPress={() => router.back()} />
+      </View>
     </SafeAreaView>
   );
 }
@@ -48,26 +43,32 @@ export default function Criatura() {
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#1C1510",
     paddingHorizontal: 16,
     paddingTop: 16,
   },
 
   cartao: {
-    backgroundColor: "#F1F3F6",
+    backgroundColor: "#2B2117",
+    borderWidth: 1,
+    borderColor: "#8A6D3B",
     borderRadius: 12,
     padding: 16,
     gap: 6,
   },
 
+  espaco: {
+    marginTop: 16,
+  },
+
   nome: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: "bold",
-    color: "#111827",
+    color: "#E0B65A",
   },
 
   detalhe: {
-    fontSize: 15,
-    color: "#374151",
+    fontSize: 16,
+    color: "#F0E6D2",
   },
 });

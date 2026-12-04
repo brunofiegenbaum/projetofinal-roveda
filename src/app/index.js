@@ -8,8 +8,10 @@ export default function Inicio() {
       <Stack.Screen options={{ title: "Início" }} />
 
       <View style={styles.cartao}>
-        <Text style={styles.titulo}>Bestiário</Text>
-        <Text style={styles.detalhe}>Cadastro de criaturas</Text>
+        <Text style={styles.titulo}>✦ BESTIÁRIO ✦</Text>
+        <Text style={styles.detalhe}>
+          Registre as criaturas que vivem pelo reino
+        </Text>
         <Link href="/bestiario" style={styles.link}>
           Abrir o Bestiário →
         </Link>
@@ -21,33 +23,44 @@ export default function Inicio() {
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#1C1510",
     paddingHorizontal: 16,
     paddingTop: 16,
+    justifyContent: "center",
   },
 
   cartao: {
-    backgroundColor: "#F1F3F6",
+    backgroundColor: "#2B2117",
+    borderWidth: 1,
+    borderColor: "#8A6D3B",
     borderRadius: 12,
-    padding: 16,
-    gap: 6,
+    padding: 24,
+    gap: 12,
   },
 
   titulo: {
-    fontSize: 22,
+    fontSize: 26,
     fontWeight: "bold",
-    color: "#111827",
+    color: "#E0B65A",
+    textAlign: "center",
+    letterSpacing: 2,
   },
 
   detalhe: {
-    fontSize: 14,
-    color: "#374151",
+    fontSize: 15,
+    color: "#F0E6D2",
+    textAlign: "center",
   },
 
   link: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#2354D6",
-    marginTop: 4,
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#1C1510",
+    backgroundColor: "#E0B65A",
+    borderRadius: 8,
+    padding: 12,
+    marginTop: 8,
+    textAlign: "center",
+    overflow: "hidden",
   },
 });
