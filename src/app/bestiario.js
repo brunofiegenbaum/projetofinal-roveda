@@ -6,9 +6,10 @@ import {
   Button,
   FlatList,
   TextInput,
+  Pressable,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Link, Stack } from "expo-router";
+import { Link, Stack, router } from "expo-router";
 
 const API = "https://6aee55c9a677fe0fc14fdd41.mockapi.io/livros/v1/criaturas";
 
@@ -149,11 +150,14 @@ export default function Bestiario() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={styles.item}>
-            <View style={styles.info}>
+            <Pressable
+              style={styles.info}
+              onPress={() => router.push("/criatura/" + item.id)}
+            >
               <Text style={styles.nome}>{item.nome}</Text>
               <Text style={styles.detalhe}>Habitat: {item.habitat}</Text>
               <Text style={styles.detalhe}>Perigo: {item.perigo}</Text>
-            </View>
+            </Pressable>
 
             <View style={styles.botoes}>
               <Button title="Editar" onPress={() => editar(item)} />
