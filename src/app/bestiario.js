@@ -138,11 +138,13 @@ export default function Bestiario() {
         onPress={salvar}
       />
 
-      {idEditando !== 0 ? (
-        <View style={styles.espaco}>
-          <Button title="Cancelar edição" color="#6B7280" onPress={cancelar} />
-        </View>
-      ) : null}
+      <View style={styles.espaco}>
+        <Button
+          title={idEditando === 0 ? "Limpar campos" : "Cancelar edição"}
+          color="#6B7280"
+          onPress={cancelar}
+        />
+      </View>
 
       <FlatList
         style={styles.lista}
